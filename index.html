@@ -38,10 +38,14 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 nav{display:flex;gap:8px;flex-wrap:wrap}
 nav a{font-size:14px;font-weight:700;text-decoration:none;border:2px solid var(--line);border-radius:99px;padding:6px 14px;min-height:40px;display:inline-flex;align-items:center}
 nav a.on{border-color:var(--p);background:var(--p);color:var(--pk)}
+.brand{display:flex;align-items:center;gap:10px}
+.byx{background:var(--p);color:#fff;text-decoration:none;border-radius:99px;padding:4px 12px;font:700 14px "Readex Pro";display:inline-flex;gap:6px;align-items:center;min-height:32px}
+.byx span{font:600 12px "JetBrains Mono";opacity:.9}
+.byx:hover{filter:brightness(1.15)}
 .streak{font-weight:700;font-size:14px;color:var(--mute)}
 </style>
 <header><div class="wrap">
-<a class="logo" href="#home"><span>إتقان</span></a>
+<div class="brand"><a class="logo" href="#home"><span>إتقان</span></a><a class="byx" href="https://x.com/be_2do" target="_blank" rel="noopener">بيدرا <span dir="ltr">𝕏 @be_2do</span></a></div>
 <nav id="nav"><a href="#home">الخريطة</a><a href="#terms">المصطلحات</a><a href="#mistakes">الأخطاء</a><a href="#final">الاختبار التجريبي</a></nav>
 </div></header>
 
@@ -271,7 +275,7 @@ nav a.on{border-color:var(--p);background:var(--p);color:var(--pk)}
 .sig b{background:var(--v);color:var(--vk);padding:0 8px;border-radius:6px}
 footer{border-top:2px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:13.5px}
 </style>
-<footer><div class="wrap"><div class="sig">من عمل <a class="xh" href="https://x.com/be_2do" target="_blank" rel="noopener"><b>بيدرا</b> <span dir="ltr">𝕏 @be_2do</span></a></div><b>إتقان</b> · مبني من سلايدات وhandouts مقرر 481 Algorithms (د. سحر الوادعي)، والفيديوهات من قائمة Video List by Topic. الفيديوهات تفتح في يوتيوب. تقدّمك ينحفظ في هذا المتصفح بس.</div></footer>
+<footer><div class="wrap"><b>إتقان</b> · مبني من سلايدات وhandouts مقرر 481 Algorithms (د. سحر الوادعي)، والفيديوهات من قائمة Video List by Topic. الفيديوهات تفتح في يوتيوب. تقدّمك ينحفظ في هذا المتصفح بس.</div></footer>
 <script src="data.js"></script>
 <script src="say.js"></script>
 <script src="app.js"></script>
