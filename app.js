@@ -198,7 +198,7 @@ function home(){
    <p class="sub">أسئلة تتسحب عشوائي كل محاولة، ولكل إجابة شرح. والغلط يروح لمراجعة الأخطاء.</p>
    <div class="exam"><div><b>Q1</b>اختيار من متعدد</div><div><b>Q2</b>Topic 2</div><div><b>Q3</b>Recurrences</div><div><b>Q4</b>Dynamic Programming</div><div><b>Q5</b>Graphs</div><div><b>Q6</b>Hard Problems</div></div>
    <p style="margin-top:16px"><a class="btn y" href="#final">ابدئي الاختبار ←</a></p></div></section>
-  <section class="wrap sec" id="paths"><h2>خريطة المقرر</h2><p class="sub">25 درس بترتيب المحاضرات. اللي عليه <span class="tag">محذوف</span> مو داخل في الفاينل حسب إعلان الدكتورة، و<span class="tag soft">جزء محذوف</span> يعني جزء منه بس. كلها موجودة لو تبين ترجعين لها.</p>
+  <section class="wrap sec" id="paths"><h2>خريطة المقرر</h2><p class="sub">25 درس بترتيب المحاضرات.</p>
   ${TOPICS.map(t=>`<div class="topic"><h3><span class="n">Topic ${t.n}</span>${t.t} <small>${t.en}</small></h3><ul class="ls">${LESSONS.filter(l=>l.tp===t.n).map(l=>`<li class="${S.done[l.id]?'done':''}"><a href="#l-${l.id}"><span class="dot">${S.done[l.id]?'✓':l.id}</span><span>${l.t} ${l.x?'<span class="tag">محذوف</span>':RMP[l.id]?'<span class="tag soft">جزء محذوف</span>':''}<small>${l.lec} · ${l.en}</small></span></a></li>`).join('')}</ul></div>`).join('')}
   </section>
   <section class="wrap sec" id="parts"><h2>اختبار لكل جزئية</h2><p class="sub">10 أسئلة لكل محاضرة، من ملف أسئلة المراجعة اللي نزلته الدكتورة (455 سؤال). تتسحب عشوائي كل مرة، ولكل سؤال شرح.</p>
