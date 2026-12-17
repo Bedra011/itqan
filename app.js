@@ -23,7 +23,7 @@ const nextLesson=()=>LESSONS.find(l=>!S.done[l.id])||LESSONS[0];
 
 function stats(){
   const d=Object.keys(S.done).length;
-  $('#stats').innerHTML=`<div><b>${d}/25</b><small>درس خلصتيه</small></div><div><b>${streak()}</b><small>يوم متتالي</small></div><div><b>${Object.keys(S.wrong).length}</b><small>سؤال للمراجعة</small></div>`;
+  $('#stats').innerHTML=`<div><b>${d}/25</b><small>درس خلصتيه</small></div><div><b>${streak()}</b><small>يوم ستريك</small></div><div><b>${Object.keys(S.wrong).length}</b><small>سؤال للمراجعة</small></div>`;
   const hb=$('#board');if(hb&&hb.dataset.done)TOPICS.forEach((t,i)=>{const ls=LESSONS.filter(l=>l.tp===t.n);const s=hb.children[i]?.querySelector('small');if(s)s.textContent=ls.filter(l=>S.done[l.id]).length+'/'+ls.length});
   if(hb&&!hb.dataset.done){hb.dataset.done=1;const pal=[['var(--p)','#fff'],['var(--y)','var(--yk)'],['var(--card)','var(--ink)']];hb.innerHTML=TOPICS.map((t,i)=>{const ls=LESSONS.filter(l=>l.tp===t.n),dn=ls.filter(l=>S.done[l.id]).length,c=pal[i%3],r=((i*37)%7-3)*0.7,w=78+((i*53)%20),m=((i*29)%12);return `<a href="#l-${ls[0].id}" class="bk" style="--i:${i}"><span class="bki" style="--c:${c[0]};--tc:${c[1]};--r:${r}deg;--w:${w}%;--m:${m}%"><span class="bn">${t.n}</span><b>${t.t}</b><small>${dn}/${ls.length}</small></span></a>`}).join('');
     const sh=$('#shelf'),books=[...hb.children];if(sh&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const hero=$('#hero');hero.onmousemove=e=>{const r=sh.getBoundingClientRect(),mx=(e.clientX-(r.left+r.width/2))/r.width,my=(e.clientY-(r.top+r.height/2))/r.height;hb.style.transform=`rotateY(${mx*14}deg) rotateX(${-my*10}deg)`;books.forEach((b,k)=>b.style.transform=`translateX(${mx*(k+1)*4}px) translateZ(${k*3}px)`)};hero.onmouseleave=()=>{hb.style.transform='';books.forEach(b=>b.style.transform='')}}}
@@ -200,7 +200,7 @@ function home(){
   </section>
   <section class="wrap sec"><h2>أدوات المذاكرة</h2><p class="sub">تساعدك تمسكين المادة وتعرفين وين واقفة.</p>
   <div class="tools">
-   <div class="card"><h3>أيام المذاكرة</h3><p>يوم ما تنجحين في كويز درس (2 من 3) أو اختبار جزئية، ينعلّم هنا.</p><div class="week">${wk.join('')}</div></div>
+   <div class="card"><h3>الستريك 🔥</h3><p>كل يوم تنجحين فيه في كويز درس (2 من 3) أو اختبار جزئية يزيد الستريك. ينحسب بالفهم مو بالدخول.</p><div class="week">${wk.join('')}</div></div>
    <div class="card"><h3>بنك المصطلحات</h3><p>${terms.length} مصطلح إنجليزي مشروح بالعربي كبطاقات تنقلب.</p><a class="btn" href="#terms">راجعيها</a></div>
    <div class="card"><h3>مراجعة الأخطاء</h3><p>كل سؤال غلطتي فيه يتجمع هنا. لين تجاوبينه صح يطلع.</p><a class="btn" href="#mistakes">${Object.keys(S.wrong).length} سؤال</a></div>
    <div class="card plan"><h3>جدول المراجعة</h3><label for="exd" style="font-size:14px;color:var(--mute)">تاريخ الفاينل</label><input type="date" id="exd" value="${S.exam||''}"><p id="pl">${plan}</p></div>
@@ -242,7 +242,7 @@ function lesson(id){
   wireQuiz(v.querySelector('#qz'),(r,t)=>{
     const pass=r>=2;
     if(pass){setTimeout(bigBurst,150);S.done[l.id]=1;if(!S.days.includes(today()))S.days.push(today());save()}
-    v.querySelector('#qres').innerHTML=`<div class="card"><div class="score">${r} من ${t}</div><p>${pass?'ممتاز، الدرس انحسب وانعلّم يومك.':'راجعي الشرح وجربي مرة ثانية. الأسئلة الغلط انحفظت في أخطائي.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again">عيدي الكويز</button>${pass&&nx?`<a class="btn y" href="#l-${nx.id}">الدرس الجاي: ${nx.t} ←</a>`:''}</div></div>`;
+    v.querySelector('#qres').innerHTML=`<div class="card"><div class="score">${r} من ${t}</div><p>${pass?'ممتاز، الدرس انحسب وزاد الستريك.':'راجعي الشرح وجربي مرة ثانية. الأسئلة الغلط انحفظت في أخطائي.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again">عيدي الكويز</button>${pass&&nx?`<a class="btn y" href="#l-${nx.id}">الدرس الجاي: ${nx.t} ←</a>`:''}</div></div>`;
     v.querySelector('#again').onclick=()=>route();
   });
 }
