@@ -24,7 +24,9 @@ const nextLesson=()=>LESSONS.find(l=>!S.done[l.id])||LESSONS[0];
 function stats(){
   const d=Object.keys(S.done).length;
   $('#stats').innerHTML=`<div><b>${d}/25</b><small>درس خلصتيه</small></div><div><b>${streak()}</b><small>يوم متتالي</small></div><div><b>${Object.keys(S.wrong).length}</b><small>سؤال للمراجعة</small></div>`;
-  const hb=$('#board');if(hb)hb.innerHTML=TOPICS.map(t=>{const ls=LESSONS.filter(l=>l.tp===t.n),dn=ls.filter(l=>S.done[l.id]).length;return `<a href="#l-${ls[0].id}" class="bt"><span class="bn">${t.n}</span><span class="bx"><b>${t.t}</b><small>${t.en}</small><i><u style="width:${dn/ls.length*100}%"></u></i></span><span class="bc">${dn}/${ls.length}</span></a>`}).join('');
+  const hb=$('#board');if(hb&&hb.dataset.done)TOPICS.forEach((t,i)=>{const ls=LESSONS.filter(l=>l.tp===t.n);const s=hb.children[i]?.querySelector('small');if(s)s.textContent=ls.filter(l=>S.done[l.id]).length+'/'+ls.length});
+  if(hb&&!hb.dataset.done){hb.dataset.done=1;const pal=[['var(--p)','#fff'],['var(--y)','var(--yk)'],['var(--card)','var(--ink)']];hb.innerHTML=TOPICS.map((t,i)=>{const ls=LESSONS.filter(l=>l.tp===t.n),dn=ls.filter(l=>S.done[l.id]).length,c=pal[i%3],r=((i*37)%7-3)*0.7,w=78+((i*53)%20),m=((i*29)%12);return `<a href="#l-${ls[0].id}" class="bk" style="--i:${i}"><span class="bki" style="--c:${c[0]};--tc:${c[1]};--r:${r}deg;--w:${w}%;--m:${m}%"><span class="bn">${t.n}</span><b>${t.t}</b><small>${dn}/${ls.length}</small></span></a>`}).join('');
+    const sh=$('#shelf'),books=[...hb.children];if(sh&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const hero=$('#hero');hero.onmousemove=e=>{const r=sh.getBoundingClientRect(),mx=(e.clientX-(r.left+r.width/2))/r.width,my=(e.clientY-(r.top+r.height/2))/r.height;hb.style.transform=`rotateY(${mx*14}deg) rotateX(${-my*10}deg)`;books.forEach((b,k)=>b.style.transform=`translateX(${mx*(k+1)*4}px) translateZ(${k*3}px)`)};hero.onmouseleave=()=>{hb.style.transform='';books.forEach(b=>b.style.transform='')}}}
   $('#go').href='#l-'+nextLesson().id;
   $('#go').textContent=d?'كمّلي: '+nextLesson().t+' ←':'ابدأ أول درس ←';
 }
@@ -40,7 +42,7 @@ function wireQuiz(root,onDone){
     box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
       const k=+b.dataset.k,ok=k===q.a;
       box.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add('ok')});
-      if(!ok)b.classList.add('no');
+      if(!ok){b.classList.add('no');shake(b)}else burstAt(b);
       box.querySelector('.whybox').innerHTML=`<div class="why"><b class="${ok?'ok':'no'}">${ok?'صح.':'مو هي.'}</b> ${q.w}</div>`;iso(box.querySelector('.whybox'));
       if(ok){right++;delete S.wrong[q.key]}else S.wrong[q.key]=1;
       answered++;save();
@@ -109,6 +111,12 @@ function player(l,root,onEnd){
 }
 
 
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function confetti(x,y,n=24,spread=1){if(RM)return;const cols=['#ffd23f','#5b2bb5','#ff6b9d','#3ad17f','#4aa8ff'];for(let i=0;i<n;i++){const d=document.createElement('i');d.className='cf';d.style.background=cols[i%cols.length];d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);const ang=Math.random()*Math.PI*2,v=(80+Math.random()*160)*spread;d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(ang)*v}px,${Math.sin(ang)*v-60*spread}px) rotate(${Math.random()*720}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(ang)*v*1.2}px,${Math.sin(ang)*v+180*spread}px) rotate(${Math.random()*900}deg)`,opacity:0}],{duration:1100+Math.random()*600,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>d.remove()}}
+const burstAt=el=>{const r=el.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,22,.8)};
+const bigBurst=()=>{confetti(innerWidth*.25,innerHeight*.35,40,1.4);setTimeout(()=>confetti(innerWidth*.75,innerHeight*.35,40,1.4),180);setTimeout(()=>confetti(innerWidth*.5,innerHeight*.25,50,1.6),360)};
+const shake=el=>{if(RM)return;el.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:380})};
 let BANK=null;
 const LEC=["","What Is an Algorithm?","From Problem to Program","The Data Structure Toolbox","Orders of Growth","Counting a Loop","When It Calls Itself","Code in Pieces","Two Ways, One Number","Brute Force","Text, Tours and Subsets","Divide and Conquer","Mergesort","Quicksort","Binary Search and the Master Theorem","Dynamic Programming and Memoization","The Knapsack Problem","Floyd's Algorithm","The Change-Making Problem","Greedy and Prim's Algorithm","Kruskal's Algorithm","Dijkstra and Huffman","Graphs: Store and Walk","Topological Order and Shortest Paths","P, NP and NP-Complete","Backtracking","Branch and Bound"];
 const LTOP=n=>n<=3?1:n<=8?2:n<=10?3:n<=14?4:n<=18?5:n<=21?6:n<=23?7:8;
@@ -126,7 +134,7 @@ function runSet(root,qs,title,after){
   const draw=()=>{
     if(i>=qs.length){
       const pct=Math.round(right/qs.length*100);
-      if(right>=Math.ceil(qs.length*0.7)&&!S.days.includes(today())){S.days.push(today());save()}
+      if(right>=Math.ceil(qs.length*0.7)){setTimeout(bigBurst,150);if(!S.days.includes(today())){S.days.push(today());save()}}
       root.innerHTML=`<div class="card pqend"><div class="score">${right} من ${qs.length}</div><div class="res"><div><span>${title}</span><i><u style="width:${pct}%"></u></i><span>${pct}%</span></div></div><p>${right===qs.length?'كاملة! 👏':right>=qs.length*0.7?'ممتاز، الجزئية ثابتة عندك.':'راجعي الدرس وأعيدي. الغلط انحفظ في أخطائي.'}</p>${wrong.length?`<details><summary>الأسئلة اللي غلطتي فيها (${wrong.length})</summary>${wrong.map(q=>`<div class="wq" dir="ltr"><b>${esc(q.stem)}</b><div class="why2">${esc(q.why)}</div></div>`).join('')}</details>`:''}<div class="fbtns">${after}</div></div>`;
       iso(root);root.querySelectorAll('[data-again]').forEach(b=>b.onclick=()=>route());return;
     }
@@ -142,8 +150,8 @@ function runSet(root,qs,title,after){
       root.querySelector('.why3').innerHTML=`<div class="why"><b class="${ok?'ok':'no'}">${ok?'Correct.':'Not quite.'}</b>${extra?`<div class="wo">${esc(extra)}</div>`:''}<div class="why2">${esc(q.why)}</div></div><div class="nxt"><button class="btn y" id="nq">${i+1<qs.length?'السؤال الجاي ←':'شوفي النتيجة ←'}</button></div>`;
       root.querySelector('#nq').onclick=()=>{i++;draw();root.scrollIntoView({behavior:'smooth',block:'start'})};
     };
-    if(opts)root.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;root.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.k==='0')x.classList.add('ok')});if(k)b.classList.add('no');done(k===0,k&&q.wo?q.wo[k-1]:'')});
-    else root.querySelector('form').onsubmit=e=>{e.preventDefault();const v=root.querySelector('#ta').value;if(!v.trim())return;root.querySelector('#ta').disabled=true;e.target.querySelector('button').disabled=true;const ok=(q.acc||[]).some(a=>norm(a)===norm(v));done(ok,ok?'':'Accepted: '+(q.acc||[]).join(' / '))};
+    if(opts)root.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;root.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.k==='0')x.classList.add('ok')});if(k){b.classList.add('no');shake(b)}else burstAt(b);done(k===0,k&&q.wo?q.wo[k-1]:'')});
+    else root.querySelector('form').onsubmit=e=>{e.preventDefault();const v=root.querySelector('#ta').value;if(!v.trim())return;root.querySelector('#ta').disabled=true;e.target.querySelector('button').disabled=true;const ok=(q.acc||[]).some(a=>norm(a)===norm(v));ok?burstAt(e.target):shake(e.target);done(ok,ok?'':'Accepted: '+(q.acc||[]).join(' / '))};
   };
   draw();
 }
@@ -233,7 +241,7 @@ function lesson(id){
   wireFlips(v);
   wireQuiz(v.querySelector('#qz'),(r,t)=>{
     const pass=r>=2;
-    if(pass){S.done[l.id]=1;if(!S.days.includes(today()))S.days.push(today());save()}
+    if(pass){setTimeout(bigBurst,150);S.done[l.id]=1;if(!S.days.includes(today()))S.days.push(today());save()}
     v.querySelector('#qres').innerHTML=`<div class="card"><div class="score">${r} من ${t}</div><p>${pass?'ممتاز، الدرس انحسب وانعلّم يومك.':'راجعي الشرح وجربي مرة ثانية. الأسئلة الغلط انحفظت في أخطائي.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again">عيدي الكويز</button>${pass&&nx?`<a class="btn y" href="#l-${nx.id}">الدرس الجاي: ${nx.t} ←</a>`:''}</div></div>`;
     v.querySelector('#again').onclick=()=>route();
   });
