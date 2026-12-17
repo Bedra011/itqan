@@ -18,7 +18,7 @@ pre{font:13.5px/1.6 "JetBrains Mono",monospace;background:var(--code);border:2px
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(22px,6vw,72px)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:2px solid var(--ink);background:var(--card);font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
 .btn.y{background:var(--y);color:var(--yk);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
@@ -50,7 +50,7 @@ nav a.on{border-color:var(--p);background:var(--p);color:var(--pk)}
 </div></header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;padding:44px 0 30px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:44px 30px}
 .hero h1{font-size:clamp(34px,6vw,56px)}
 .hero h1 mark{background:linear-gradient(transparent 58%,var(--v) 58%);color:inherit;padding:0 4px}
 .hero p{color:var(--mute);font-size:17px;max-width:560px}
@@ -98,7 +98,7 @@ nav a.on{border-color:var(--p);background:var(--p);color:var(--pk)}
 </section>
 </main>
 <style>
-.sec{padding:34px 0}
+.sec{padding-block:34px}
 .sec>h2{font-size:clamp(26px,4vw,36px)}
 .sub{color:var(--mute);margin:0 0 20px}
 .marq{overflow:hidden;border-block:2px solid var(--line);background:var(--card);padding:12px 0}
