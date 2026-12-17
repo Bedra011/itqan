@@ -23,8 +23,7 @@ const nextLesson=()=>LESSONS.find(l=>!S.done[l.id])||LESSONS[0];
 
 function stats(){
   const d=Object.keys(S.done).length;
-  $('#stats').innerHTML=`<div><b>${d}/25</b><small>درس خلصتيه</small></div><div><b>${streak()}</b><small>يوم متتالي</small></div><div><b>${Object.keys(S.wrong).length}</b><small>سؤال للمراجعة</small></div>`;
-  const hb=$('#board');if(hb)hb.innerHTML=TOPICS.map(t=>{const ls=LESSONS.filter(l=>l.tp===t.n),dn=ls.filter(l=>S.done[l.id]).length;return `<a href="#l-${ls[0].id}" class="bt"><span class="bn">${t.n}</span><span class="bx"><b>${t.t}</b><small>${t.en}</small><i><u style="width:${dn/ls.length*100}%"></u></i></span><span class="bc">${dn}/${ls.length}</span></a>`}).join('');
+  $('#stats').innerHTML=`<div><b>${d}/25</b><small>درس خلصتيه</small></div><div><b>${streak()}</b><small>يوم ستريك</small></div><div><b>${Object.keys(S.wrong).length}</b><small>سؤال في أخطائي</small></div>`;
   $('#go').href='#l-'+nextLesson().id;
   $('#go').textContent=d?'كمّلي: '+nextLesson().t+' ←':'ابدأ أول درس ←';
 }
@@ -70,9 +69,9 @@ function player(l,root,onEnd){
   const $r=s=>root.querySelector(s);
   const scene=i=>{
     if(i===0)return `<h2>${l.t}</h2><div class="sa">${l.an}</div>`;
-    if(i===1)return `<div class="sk">الزبدة</div><div class="si">${l.one}</div>`;
+    if(i===1)return `<div class="sk">الفكرة في جملة</div><div class="si">${l.one}</div>`;
     if(i===2)return `<div class="sk">مثال محلول</div><pre class="sp">${lines.map(x=>`<span>${x.replace(/&/g,'&amp;').replace(/</g,'&lt;')||' '}</span>`).join('\n')}</pre>`;
-    return `<div class="sk">احفظي هذي</div><ul class="sl">${l.keys.map(k=>`<li>${k}</li>`).join('')}</ul>`;
+    return `<div class="sk">لا تطلعين بدون</div><ul class="sl">${l.keys.map(k=>`<li>${k}</li>`).join('')}</ul>`;
   };
   const segs=()=>root.querySelectorAll('.segs i').forEach((s,k)=>{s.className=k<P.idx?'d':k===P.idx?'a':''});
   const show=i=>{P.idx=i;$r('#scene').innerHTML=scene(i);iso($r('#scene'));$r('#cap').textContent=say[i];iso($r('#cap'));$r('#scn').textContent=(i+1)+' / 4';$r('#scn').dir='ltr';segs();root.querySelectorAll('.trans button').forEach((b,k)=>b.classList.toggle('on',k===i))};
@@ -160,7 +159,7 @@ async function partQuiz(n){
 async function bankMistakes(){
   const v=document.createElement('div');v.className='wrap sec';app.appendChild(v);
   const B=await loadBank();const qs=B.filter(q=>S.wrong['b-'+q.id]);
-  v.innerHTML=`<div class="crumb"><a href="#mistakes">→ مراجعة الأخطاء</a></div><h2 style="margin-top:10px">أخطاء بنك الدكتورة</h2><div id="pqr"></div>`;
+  v.innerHTML=`<div class="crumb"><a href="#mistakes">→ أخطائي</a></div><h2 style="margin-top:10px">أخطائي من بنك الدكتورة</h2><div id="pqr"></div>`;
   if(!qs.length){v.querySelector('#pqr').innerHTML='<div class="empty card">ما فيه أخطاء من البنك.</div>';return}
   runSet(v.querySelector('#pqr'),shuffle(qs).slice(0,10),'أخطائي',`<a class="btn y" href="#mistakes">رجوع</a>`);
 }
@@ -178,27 +177,28 @@ function home(){
   if(S.exam){const dd=Math.ceil((new Date(S.exam+'T00:00')-new Date(today()+'T00:00'))/864e5);plan=dd>0?`باقي <b class="big">${dd}</b> يوم و${left} درس: تقريبًا <b>${Math.ceil(left/dd)}</b> درس باليوم.`:'التاريخ عدى. حدّثيه.'}
   const sec=document.createElement('div');sec.id='homeMore';
   sec.innerHTML=`
-  <section class="wrap"><div class="wod"><span class="wodk">مصطلح اليوم</span><b dir="ltr" id="wodt"></b><span id="wodd"></span><button class="btn" id="wodn">غيره ↻</button></div></section>
+  <div class="marq" aria-label="مصطلحات، اضغطي أي واحد"><div>${chips}${chips}</div></div>
+  <div class="def wrap" id="def">اضغطي أي مصطلح وشوفي معناه.</div>
   <section class="wrap sec"><div class="card" style="border-color:var(--ink);box-shadow:5px 5px 0 var(--ink)">
    <h2>الاختبار التجريبي بنفس تقسيمة الفاينل</h2>
-   <p class="sub">أسئلة تتسحب عشوائي كل محاولة، ولكل إجابة شرح. والغلط يروح لمراجعة الأخطاء.</p>
+   <p class="sub">أسئلة تتسحب عشوائي كل محاولة، ولكل إجابة شرح. والغلط يروح لأخطائي.</p>
    <div class="exam"><div><b>Q1</b>اختيار من متعدد</div><div><b>Q2</b>Topic 2</div><div><b>Q3</b>Recurrences</div><div><b>Q4</b>Dynamic Programming</div><div><b>Q5</b>Graphs</div><div><b>Q6</b>Hard Problems</div></div>
    <p style="margin-top:16px"><a class="btn y" href="#final">ابدئي الاختبار ←</a></p></div></section>
-  <section class="wrap sec" id="paths"><h2>خريطة المقرر</h2><p class="sub">25 درس بترتيب المحاضرات. اللي عليه <span class="tag">محذوف</span> حسب رسالة الدفعة مو بالفاينل، بس موجود لو تبين.</p>
+  <section class="wrap sec" id="paths"><h2>كل الدروس</h2><p class="sub">25 درس بترتيب المحاضرات. اللي عليه <span class="tag">محذوف</span> حسب رسالة الدفعة مو بالفاينل، بس موجود لو تبين.</p>
   ${TOPICS.map(t=>`<div class="topic"><h3><span class="n">Topic ${t.n}</span>${t.t} <small>${t.en}</small></h3><ul class="ls">${LESSONS.filter(l=>l.tp===t.n).map(l=>`<li class="${S.done[l.id]?'done':''}"><a href="#l-${l.id}"><span class="dot">${S.done[l.id]?'✓':l.id}</span><span>${l.t} ${l.x?'<span class="tag">محذوف</span>':''}<small>${l.lec} · ${l.en}</small></span></a></li>`).join('')}</ul></div>`).join('')}
   </section>
   <section class="wrap sec" id="parts"><h2>اختبار لكل جزئية</h2><p class="sub">10 أسئلة لكل محاضرة، من ملف أسئلة المراجعة اللي نزلته الدكتورة (455 سؤال). تتسحب عشوائي كل مرة، ولكل سؤال شرح.</p>
   ${TOPICS.map(t=>`<div class="topic"><h3><span class="n">Topic ${t.n}</span>${t.t}</h3><div class="pqs">${LEC.map((x,n)=>n&&LTOP(n)===t.n?`<a href="#pq-${n}"><b>Lecture ${n}</b><span>${x}</span></a>`:'').join('')}</div></div>`).join('')}
   </section>
-  <section class="wrap sec"><h2>أدوات المذاكرة</h2><p class="sub">تساعدك تمسكين المادة وتعرفين وين واقفة.</p>
+  <section class="wrap sec"><h2>أشياء ترجعك بكرة</h2><p class="sub">مو بس شرح. هذي تشتغل معك وأنتِ تذاكرين.</p>
   <div class="tools">
-   <div class="card"><h3>أيام المذاكرة</h3><p>يوم ما تنجحين في كويز درس (2 من 3) أو اختبار جزئية، ينعلّم هنا.</p><div class="week">${wk.join('')}</div></div>
-   <div class="card"><h3>بنك المصطلحات</h3><p>${terms.length} مصطلح إنجليزي مشروح بالعربي كبطاقات تنقلب.</p><a class="btn" href="#terms">راجعيها</a></div>
-   <div class="card"><h3>مراجعة الأخطاء</h3><p>كل سؤال غلطتي فيه يتجمع هنا. لين تجاوبينه صح يطلع.</p><a class="btn" href="#mistakes">${Object.keys(S.wrong).length} سؤال</a></div>
-   <div class="card plan"><h3>جدول المراجعة</h3><label for="exd" style="font-size:14px;color:var(--mute)">تاريخ الفاينل</label><input type="date" id="exd" value="${S.exam||''}"><p id="pl">${plan}</p></div>
+   <div class="card"><h3>الستريك</h3><p>كل يوم تجيبين فيه 2 من 3 في كويز درس يزيد. ينحسب بالفهم مو بالدخول.</p><div class="week">${wk.join('')}</div></div>
+   <div class="card"><h3>مصطلحاتي</h3><p>${terms.length} مصطلح إنجليزي مشروح بالعربي كبطاقات تنقلب.</p><a class="btn" href="#terms">راجعيها</a></div>
+   <div class="card"><h3>أخطائي</h3><p>كل سؤال غلطتي فيه يتجمع هنا. لين تجاوبينه صح يطلع.</p><a class="btn" href="#mistakes">${Object.keys(S.wrong).length} سؤال</a></div>
+   <div class="card plan"><h3>خطتك</h3><label for="exd" style="font-size:14px;color:var(--mute)">تاريخ الفاينل</label><input type="date" id="exd" value="${S.exam||''}"><p id="pl">${plan}</p></div>
   </div></section>`;
   app.appendChild(sec);
-  let wi=0;const wod=()=>{const x=pick[wi%pick.length];$('#wodt').textContent=x.t[0];$('#wodd').innerHTML=`<b>${x.t[1]}</b>: ${x.t[2]} <a href="#l-${x.l}">الدرس ←</a>`;wi++};wod();$('#wodn').onclick=wod;
+  sec.querySelectorAll('.marq button').forEach(b=>b.onclick=()=>{const x=pick[b.dataset.i];$('#def').innerHTML=`<b style="font-family:JetBrains Mono">${x.t[0]}</b> = <b>${x.t[1]}</b>: ${x.t[2]} <a href="#l-${x.l}">الدرس ←</a>`});
   $('#exd').onchange=e=>{S.exam=e.target.value;save();route()};
 }
 
@@ -209,8 +209,8 @@ function lesson(id){
   v.innerHTML=`<div class="crumb"><a href="#home">→ الخريطة</a></div>
   <div class="lh"><small>Topic ${l.tp} · ${l.lec} · الدرس ${l.id} من 25</small><h1>${l.t} ${l.x?'<span class="tag">محذوف من الفاينل</span>':''}</h1><div class="en">${l.en}</div></div>
   <div id="pl"></div>
-  <div class="tabs" role="tablist"><button class="on" data-t="ex">الشرح</button><button data-t="tm">المصطلحات</button><button data-t="vd">فيديوهات الدكتورة${l.v.length?' ('+l.v.length+')':''}</button><button data-t="qz">تدرّبي</button></div>
-  <div data-p="ex"><div class="oneline"><b>الزبدة</b> ${l.one}</div><div class="an"><b>تشبيه</b>${l.an}</div><div class="body">${l.body}</div>${l.ex?`<h3 style="margin-top:22px">مثال محلول</h3><pre>${l.ex.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`:''}<h3 style="margin-top:22px">احفظي هذي</h3><ul class="keys">${l.keys.map(k=>`<li>${k}</li>`).join('')}</ul></div>
+  <div class="tabs" role="tablist"><button class="on" data-t="ex">الشرح</button><button data-t="tm">المصطلحات</button><button data-t="vd">فيديوهات الدكتورة${l.v.length?' ('+l.v.length+')':''}</button><button data-t="qz">جرّبيه</button></div>
+  <div data-p="ex"><div class="oneline">الفكرة في جملة: ${l.one}</div><div class="an"><b>تشبيه</b>${l.an}</div><div class="body">${l.body}</div>${l.ex?`<h3 style="margin-top:22px">مثال محلول</h3><pre>${l.ex.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`:''}<h3 style="margin-top:22px">لا تطلعين بدون</h3><ul class="keys">${l.keys.map(k=>`<li>${k}</li>`).join('')}</ul></div>
   <div data-p="tm" hidden><div class="terms">${l.terms.map(t=>flip(t)).join('')}</div></div>
   <div data-p="vd" hidden>${l.v.length?(EMBED?`<div class="vids emb">${l.v.map(x=>`<figure><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${x[2]}" title="${x[0]}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><b>${x[0]}</b> · ${x[1]==='ar'?'عربي · Algorithmatics':'English · Abdul Bari'}</figcaption></figure>`).join('')}</div>`:`<div class="vids">${l.v.map(x=>`<a class="vid" href="${YT(x[2])}" target="_blank" rel="noopener"><i></i><span><b>${x[0]}</b><small>${x[1]==='ar'?'عربي · Algorithmatics':'English · Abdul Bari'} · youtu.be/${x[2]}</small></span></a>`).join('')}</div><p class="note">صفحات Claude ما تسمح بتشغيل يوتيوب داخلها، فهنا تفتح في يوتيوب. على نسخة GitHub Pages تشتغل داخل الصفحة.</p>`)+`<p class="note">من قائمة الفيديوهات اللي نزلتها الدكتورة على Teams. كلها اختيارية، ولو الفيديو اختلف عن المحاضرة فالمحاضرة والكتاب هم اللي يجي منهم الاختبار.</p>`:`<p class="empty">ما فيه فيديو لهذا الدرس في قائمة الدكتورة. فيديو الشرح فوق والسلايدات هم المرجع.</p>`}</div>
   <div data-p="qz" hidden><a class="pqbtn" href="#pq-${l.id}"><b>اختبار الجزئية كامل · 10 أسئلة</b><span>من ملف أسئلة المراجعة حق الدكتورة ←</span></a><h3 style="margin:18px 0 10px;font-size:18px">أو 3 أسئلة سريعة</h3><div id="qz">${l.quiz.map((q,k)=>qHTML(qByKey(l.id+'-'+k),k)).join('')}</div><div id="qres"></div></div>
@@ -234,24 +234,24 @@ function lesson(id){
   wireQuiz(v.querySelector('#qz'),(r,t)=>{
     const pass=r>=2;
     if(pass){S.done[l.id]=1;if(!S.days.includes(today()))S.days.push(today());save()}
-    v.querySelector('#qres').innerHTML=`<div class="card"><div class="score">${r} من ${t}</div><p>${pass?'ممتاز، الدرس انحسب وانعلّم يومك.':'راجعي الشرح وجربي مرة ثانية. الأسئلة الغلط انحفظت في أخطائي.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again">عيدي الكويز</button>${pass&&nx?`<a class="btn y" href="#l-${nx.id}">الدرس الجاي: ${nx.t} ←</a>`:''}</div></div>`;
+    v.querySelector('#qres').innerHTML=`<div class="card"><div class="score">${r} من ${t}</div><p>${pass?'ممتاز، الدرس انحسب وزاد الستريك.':'راجعي الشرح وجربي مرة ثانية. الأسئلة الغلط انحفظت في أخطائي.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again">عيدي الكويز</button>${pass&&nx?`<a class="btn y" href="#l-${nx.id}">الدرس الجاي: ${nx.t} ←</a>`:''}</div></div>`;
     v.querySelector('#again').onclick=()=>route();
   });
 }
 
-const flip=t=>`<button class="flip" aria-label="${t[0]}"><div class="in"><div class="f"><b>${t[0]}</b><small>اضغطي للمعنى</small></div><div class="bk"><b>${t[1]}</b><span>${t[2]}</span></div></div></button>`;
+const flip=t=>`<button class="flip" aria-label="${t[0]}"><div class="in"><div class="f"><b>${t[0]}</b><small>اضغطي عشان تقلبينها</small></div><div class="bk"><b>${t[1]}</b><span>${t[2]}</span></div></div></button>`;
 const wireFlips=r=>r.querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
 
 function termsView(){
   const v=document.createElement('div');v.className='wrap sec';
-  v.innerHTML=`<h2>بنك المصطلحات</h2><p class="sub">كل مصطلحات المقرر، مرتبة بالـTopic. اضغطي البطاقة تنقلب.</p>${TOPICS.map(t=>`<div class="topic"><h3><span class="n">Topic ${t.n}</span>${t.t}</h3><div class="terms">${LESSONS.filter(l=>l.tp===t.n).flatMap(l=>l.terms).map(flip).join('')}</div></div>`).join('')}`;
+  v.innerHTML=`<h2>مصطلحاتي</h2><p class="sub">كل مصطلحات المقرر، مرتبة بالـTopic. اضغطي البطاقة تنقلب.</p>${TOPICS.map(t=>`<div class="topic"><h3><span class="n">Topic ${t.n}</span>${t.t}</h3><div class="terms">${LESSONS.filter(l=>l.tp===t.n).flatMap(l=>l.terms).map(flip).join('')}</div></div>`).join('')}`;
   app.appendChild(v);wireFlips(v);
 }
 
 function mistakes(){
   const v=document.createElement('div');v.className='wrap sec';
   const keys=Object.keys(S.wrong).filter(k=>!k.startsWith('b-')).filter(qByKey);
-  v.innerHTML=`<h2>مراجعة الأخطاء</h2><p class="sub">كل سؤال جاوبتيه غلط موجود هنا. جاوبيه صح ويختفي.</p>${Object.keys(S.wrong).some(k=>k.startsWith('b-'))?`<a class="pqbtn" href="#bm"><b>أخطائي من بنك الدكتورة (${Object.keys(S.wrong).filter(k=>k.startsWith('b-')).length})</b><span>أعيديها ←</span></a>`:''}${keys.length?`<div id="mq">${keys.map((k,i)=>{const q=qByKey(k);const l=L(q.lid);return qHTML(q,i,l?`من: ${l.t} · <a href="#l-${l.id}">الدرس</a>`:'من الاختبار التجريبي')}).join('')}</div>`:'<div class="empty card">ما فيه أخطاء الحين. حلّي كويز أو الاختبار التجريبي.</div>'}`;
+  v.innerHTML=`<h2>أخطائي</h2><p class="sub">جاوبيها صح وتطلع من القائمة. الغلط يصير درس.</p>${Object.keys(S.wrong).some(k=>k.startsWith('b-'))?`<a class="pqbtn" href="#bm"><b>أخطائي من بنك الدكتورة (${Object.keys(S.wrong).filter(k=>k.startsWith('b-')).length})</b><span>أعيديها ←</span></a>`:''}${keys.length?`<div id="mq">${keys.map((k,i)=>{const q=qByKey(k);const l=L(q.lid);return qHTML(q,i,l?`من: ${l.t} · <a href="#l-${l.id}">الدرس</a>`:'من الاختبار التجريبي')}).join('')}</div>`:'<div class="empty card">ما فيه أخطاء الحين. حلّي كويز أو الاختبار التجريبي.</div>'}`;
   app.appendChild(v);
   if(keys.length)wireQuiz(v.querySelector('#mq'));
 }
