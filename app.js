@@ -173,8 +173,11 @@ async function bankMistakes(){
   runSet(v.querySelector('#pqr'),shuffle(qs).slice(0,10),'أخطائي',`<a class="btn y" href="#mistakes">رجوع</a>`);
 }
 
+const dropBooks=()=>{const hb=$('#board');if(!hb||RM)return;hb.querySelectorAll('.bki').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation=''})};
+let bookIO=null;
 function home(){
   hero.hidden=false;stats();
+  if(!bookIO&&'IntersectionObserver' in window&&$('#shelf')){let seen=false;bookIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;dropBooks()}else if(!e.isIntersecting)seen=false}),{threshold:.35});bookIO.observe($('#shelf'))}else dropBooks();
   const terms=LESSONS.flatMap(l=>l.terms.map(t=>({t,l:l.id})));
   const pick=shuffle(terms).slice(0,16);
   const chips=pick.map((x,i)=>`<button data-i="${i}">${x.t[0]}</button>`).join('');
