@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إتقان</title>
-<meta name="claude:search" content="إتقان: موقع مذاكرة عربي لمقرر تصميم وتحليل الخوارزميات بأسلوب منصات الدروس القصيرة. خريطة 25 درس على 8 مواضيع، لكل درس فكرة في جملة وشرح وتشبيه ومثال ومصطلحات وكويز يشرح كل إجابة. فيه فيديو شرح بصوت لكل درس، واختبار 10 أسئلة لكل محاضرة من بنك أسئلة المراجعة، وبطاقات مصطلحات تنقلب، صفحة أخطائي، ستريك، واختبار تجريبي بتقسيمة الفاينل. خلفية فاتحة بمربعات خفيفة، بنفسجي مع أصفر وظلال حادة.">
+<meta name="claude:search" content="إتقان: موقع مذاكرة عربي لمقرر تصميم وتحليل الخوارزميات بأسلوب منصات الدروس القصيرة. خريطة 25 درس على 8 مواضيع، لكل درس فكرة في جملة وشرح وتشبيه ومثال ومصطلحات وكويز يشرح كل إجابة. فيه لوحة تقدم بالـTopics، وفيديو شرح بصوت لكل درس، واختبار 10 أسئلة لكل محاضرة من بنك أسئلة المراجعة، وبطاقات مصطلحات تنقلب، صفحة أخطائي، ستريك، واختبار تجريبي بتقسيمة الفاينل. خلفية فاتحة بمربعات خفيفة، بنفسجي مع أصفر وظلال حادة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f3fc,#13101e);--card:light-dark(#ffffff,#1d182c);--ink:light-dark(#1f1538,#efeafb);--mute:light-dark(#685d80,#a89fc0);--line:light-dark(#e4ddf3,#302848);--y:#ffd23f;--yk:#1f1538;--p:light-dark(#5b2bb5,#a98bff);--pk:#ffffff;--v:#ffd23f;--vk:#1f1538;--vt:light-dark(#7a5c00,#ffd23f);--soft:light-dark(#fff3c4,#3a3216);--ok:light-dark(#1f7a3a,#4fd394);--bad:light-dark(#c8324a,#ff7a8a);--code:light-dark(#fff8d9,#2a2342)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--line) 1.6px,transparent 1.8px);background-size:22px 22px;background-attachment:fixed}
 h1,h2,h3{font-family:"Readex Pro",sans-serif;line-height:1.15;margin:0 0 .4em}
 code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:5px;unicode-bidi:isolate;direction:ltr;display:inline-block;overflow-wrap:anywhere}
 pre{font:13.5px/1.6 "JetBrains Mono",monospace;background:var(--code);border:2px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;direction:ltr;text-align:left;margin:0}
@@ -42,18 +42,26 @@ nav a.on{border-color:var(--p);background:var(--p);color:var(--pk)}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#home"><span>إتقان</span></a>
-<nav id="nav"><a href="#home">الخريطة</a><a href="#terms">مصطلحاتي</a><a href="#mistakes">أخطائي</a><a href="#final">الاختبار التجريبي</a></nav>
+<nav id="nav"><a href="#home">الخريطة</a><a href="#terms">المصطلحات</a><a href="#mistakes">الأخطاء</a><a href="#final">الاختبار التجريبي</a></nav>
 </div></header>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;padding:44px 0 30px}
 .hero h1{font-size:clamp(34px,6vw,56px)}
-.hero h1 mark{background:var(--v);color:var(--vk);padding:0 10px;border-radius:10px}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--v) 58%);color:inherit;padding:0 4px}
 .hero p{color:var(--mute);font-size:17px;max-width:560px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
 .stats{display:flex;gap:22px;flex-wrap:wrap;font-weight:700}
 .stats b{font:700 28px "Readex Pro";display:block;line-height:1}
 .stats small{color:var(--mute);font-weight:500}
+.board{background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:20px;padding:16px}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bh b{font:700 17px "Readex Pro"}.bh small{color:var(--mute);font:600 12px "JetBrains Mono"}
+.bt{display:grid;grid-template-columns:34px minmax(0,1fr) 38px;gap:10px;align-items:center;text-decoration:none;padding:7px 4px;border-top:1px solid var(--line)}
+.bn{width:30px;height:30px;border-radius:9px;background:var(--p);color:var(--pk);display:grid;place-items:center;font:700 14px "Readex Pro"}
+.bx b{display:block;font-size:14px;line-height:1.3}.bx small{font:500 11px "JetBrains Mono";color:var(--mute)}
+.bx i{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.bx u{display:block;height:100%;background:var(--y)}
+.bc{font:700 12px "JetBrains Mono";color:var(--mute);text-align:center}
 .stack3{position:relative;height:330px}
 .stack3 .card{position:absolute;width:78%;box-shadow:5px 5px 0 var(--ink);border-color:var(--ink)}
 .stack3 .a{top:0;right:0;transform:rotate(-3deg)}
@@ -66,18 +74,12 @@ nav a.on{border-color:var(--p);background:var(--p);color:var(--pk)}
 <main id="app">
 <section class="wrap hero" id="hero">
 <div>
-<h1>افهم الخوارزميات <mark>بالعربي</mark>، درس قصير كل يوم.</h1>
-<p>كل محاضرات Algorithms 481 من Topic 1 لـTopic 8، مقسمة لـ25 درس. لكل درس الفكرة في جملة، وشرح بتشبيه، ومثال محلول، ومصطلحات، وكويز يشرح كل إجابة، وفيديوهات الدكتورة.</p>
-<div class="cta"><a class="btn y" id="go" href="#l-1">ابدأ الدرس الجاي ←</a><a class="btn" href="#final">الاختبار التجريبي</a></div>
+<h1>أتقني الخوارزميات <mark>خطوة بخطوة</mark>، من المحاضرة لين الاختبار.</h1>
+<p>منهج Algorithms 481 كامل في 25 درس على 8 Topics. كل درس فيه فيديو، وشرح بتشبيه، ومثال محلول، واختبار من أسئلة الدكتورة نفسها.</p>
+<div class="cta"><a class="btn y" id="go" href="#l-1">ابدأ أول درس ←</a><a class="btn" href="#final">الاختبار التجريبي</a></div>
 <div class="stats" id="stats"></div>
 </div>
-<div class="stack3" aria-hidden="true">
-<div class="card a"><span class="pill">Topic 5 · DP</span><pre>V(i,j) = max( V(i-1,j),
-             vᵢ + V(i-1,j-wᵢ) )</pre></div>
-<div class="card b"><span class="pill">Topic 4 · Master</span><pre>T(n) = aT(n/b) + Θ(nᵈ)
-a = bᵈ  →  Θ(nᵈ log n)</pre></div>
-<div class="card c"><span class="pill">Topic 7 · BFS</span><div style="font-weight:700">queue: A | B C | D | E</div></div>
-</div>
+<div class="board"><div class="bh"><b>تقدمك في المقرر</b><small>8 Topics</small></div><div id="board"></div></div>
 </section>
 </main>
 <style>
@@ -201,6 +203,11 @@ a = bᵈ  →  Θ(nᵈ log n)</pre></div>
 .ytsw button.on{border-color:var(--ink);background:var(--y);color:var(--yk)}
 .ytsw small{font-weight:500;opacity:.75}
 .ytafter{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.wod{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--soft);border:2px dashed var(--p);border-radius:16px;padding:14px 18px;margin-top:6px}
+.wodk{background:var(--p);color:var(--pk);border-radius:99px;padding:2px 12px;font:700 13px "Readex Pro"}
+#wodt{font:700 18px "JetBrains Mono";color:var(--p)}
+#wodd{flex:1;min-width:200px}
+.oneline b{display:inline-block;background:var(--yk);color:var(--y);border-radius:8px;padding:0 10px;margin-inline-end:8px;font-size:14px}
 /* lesson */
 .crumb{padding-top:24px;font-weight:700;font-size:14px}
 .crumb a{text-decoration:none;color:var(--mute)}
