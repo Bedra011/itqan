@@ -338,7 +338,7 @@ v:[['Master Theorem & Change of Variables','ar','ZHk0Btp8SDA']]},
 one:'حل كل مسألة فرعية مرة وحدة واحفظ جوابها في جدول. يفيد لما فيه recurrence والمسائل الفرعية تتكرر.',
 an:'زي جدول الضرب اللي حفظتيه بالابتدائي: ما تحسبين 7×8 كل مرة، ترجعين للجدول. الـDP يبني هذا الجدول ويرجع له.',
 body:`<p><b>متى يفيد؟</b> لما يجتمع شرطين: فيه <code>recurrence</code>، و<b>نفس المسائل الفرعية ترجع</b> (overlapping). لو ما تتكرر (زي mergesort)، الـDP ما يضيف شي.</p>
-<p><b>Top-down (Memoization):</b> نفس الـrecursive بس قبل ما تحسب تشيك الجدول. <code>MemoFib</code> يسوي <code>n − 1</code> جمعة و<code>2n − 1</code> نداء، بدال <code>F(n+1) − 1</code> جمعة.</p>
+<p><b>Top-down (Memoization)</b> <span class="tag">محذوف</span><b>:</b> نفس الـrecursive بس قبل ما تحسب تشيك الجدول. <code>MemoFib</code> يسوي <code>n − 1</code> جمعة و<code>2n − 1</code> نداء، بدال <code>F(n+1) − 1</code> جمعة.</p>
 <p><b>Bottom-up:</b> تعبين نفس الجدول من أصغر مسألة، بدون نداءات.</p>
 <p><b>مثال ثاني: Binomial coefficient</b> <code>C(n, k) = C(n−1, k−1) + C(n−1, k)</code>، مع <code>C(n, 0) = C(n, n) = 1</code>. تعبينه صف صف، جمعة لكل خانة → <code>Θ(nk)</code>.</p>`,
 ex:`C(n,k) table (Pascal):
