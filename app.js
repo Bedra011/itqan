@@ -117,6 +117,9 @@ function confetti(x,y,n=24,spread=1){if(RM)return;const cols=['#ffd23f','#5b2bb5
 const burstAt=el=>{const r=el.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,22,.8)};
 const bigBurst=()=>{confetti(innerWidth*.25,innerHeight*.35,40,1.4);setTimeout(()=>confetti(innerWidth*.75,innerHeight*.35,40,1.4),180);setTimeout(()=>confetti(innerWidth*.5,innerHeight*.25,50,1.6),360)};
 const shake=el=>{if(RM)return;el.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:380})};
+const RMSRC='حسب إعلان الدكتورة في Teams (What the Final Exam Asks)';
+const RMP={1:'طرق حساب الـgcd (consecutive integer checking، middle-school، Euclid)',4:'الإثباتات (إنك تعطين c و n₀). بس معنى O و Θ و Ω مطلوب',10:'الـstring matching',12:'Mergesort كامل',13:'Quicksort كامل',15:'الـmemoization',21:'كود Huffman'};
+const rmBox=l=>RMP[l.id]?`<div class="rmbox"><span class="rmt">محذوف</span><div><b>${l.x?'هذا الدرس كله مو داخل في الفاينل':'جزء من هذا الدرس مو داخل في الفاينل'}:</b> ${RMP[l.id]}.<small>${RMSRC}. خليناه موجود لو تبين ترجعين له.</small></div></div>`:'';
 let BANK=null;
 const LEC=["","What Is an Algorithm?","From Problem to Program","The Data Structure Toolbox","Orders of Growth","Counting a Loop","When It Calls Itself","Code in Pieces","Two Ways, One Number","Brute Force","Text, Tours and Subsets","Divide and Conquer","Mergesort","Quicksort","Binary Search and the Master Theorem","Dynamic Programming and Memoization","The Knapsack Problem","Floyd's Algorithm","The Change-Making Problem","Greedy and Prim's Algorithm","Kruskal's Algorithm","Dijkstra and Huffman","Graphs: Store and Walk","Topological Order and Shortest Paths","P, NP and NP-Complete","Backtracking","Branch and Bound"];
 const LTOP=n=>n<=3?1:n<=8?2:n<=10?3:n<=14?4:n<=18?5:n<=21?6:n<=23?7:8;
@@ -141,7 +144,7 @@ function runSet(root,qs,title,after){
     const q=qs[i];
     const opts=q.kind==='choice'?shuffle(q.opts.map((t,k)=>({t,k}))):null;
     root.innerHTML=`<div class="pq"><div class="pqh"><span>${title}</span><bdi dir="ltr">${i+1} / ${qs.length}</bdi></div><div class="pbar"><u style="width:${i/qs.length*100}%"></u></div>
-    <div class="pqc" dir="ltr"><div class="src">${esc(q.srcShort||'')}${q.dif?' · '+q.dif:''}</div><div class="stem">${esc(q.stem)}</div>
+    <div class="pqc" dir="ltr"><div class="src">${esc(q.srcShort||'')}${q.dif?' · '+q.dif:''}</div>${q.nf?`<div class="rmq" dir="rtl"><span class="rmt">محذوف</span> هذا السؤال عن <bdi dir="ltr">${esc(q.nfWhat||'')}</bdi>، والدكتورة قالت ما بيجي في الفاينل.</div>`:''}<div class="stem">${esc(q.stem)}</div>
     ${q.code?`<pre>${esc(q.code)}</pre>`:''}${q.fig?figHTML(q.fig):''}${(q.img||[]).map(s=>`<img src="${s}" alt="${esc(q.imgAlt||'')}" loading="lazy">`).join('')}
     ${opts?`<div class="opts">${opts.map(o=>`<button data-k="${o.k}">${esc(o.t)}</button>`).join('')}</div>`:`<form class="typed"><input id="ta" autocomplete="off" placeholder="Type your answer"><button class="btn y">Check</button></form>`}
     <div class="why3"></div></div></div>`;
@@ -162,7 +165,7 @@ async function partQuiz(n){
   const pool=B.filter(q=>q.lec===n);
   const qs=shuffle(pool).slice(0,10);
   const l=LESSONS.find(x=>x.id===n);
-  v.innerHTML=`<div class="crumb"><a href="${l?'#l-'+n:'#home'}">→ ${l?l.t:'الخريطة'}</a></div><h1 style="font-size:clamp(26px,4vw,38px);margin-top:10px">اختبار الجزئية: Lecture ${n}</h1><p class="sub"><bdi dir="ltr">${LEC[n]}</bdi> · ${qs.length} أسئلة من ${pool.length} في بنك الدكتورة (Review Practice Questions). تتغير كل مرة.</p><div id="pqr"></div>`;
+  v.innerHTML=`<div class="crumb"><a href="${l?'#l-'+n:'#home'}">→ ${l?l.t:'الخريطة'}</a></div><h1 style="font-size:clamp(26px,4vw,38px);margin-top:10px">اختبار الجزئية: Lecture ${n}</h1><p class="sub"><bdi dir="ltr">${LEC[n]}</bdi> · ${qs.length} أسئلة من ${pool.length} في بنك الدكتورة (Review Practice Questions). تتغير كل مرة.</p>${l?rmBox(l):''}<div id="pqr"></div>`;
   runSet(v.querySelector('#pqr'),qs,'Lecture '+n,`<button class="btn" data-again>أسئلة جديدة</button>${l?`<a class="btn" href="#l-${n}">ارجعي للدرس</a>`:''}${n<26?`<a class="btn y" href="#pq-${n+1}">اختبار الجزئية الجاية ←</a>`:''}`);
 }
 async function bankMistakes(){
@@ -195,8 +198,8 @@ function home(){
    <p class="sub">أسئلة تتسحب عشوائي كل محاولة، ولكل إجابة شرح. والغلط يروح لمراجعة الأخطاء.</p>
    <div class="exam"><div><b>Q1</b>اختيار من متعدد</div><div><b>Q2</b>Topic 2</div><div><b>Q3</b>Recurrences</div><div><b>Q4</b>Dynamic Programming</div><div><b>Q5</b>Graphs</div><div><b>Q6</b>Hard Problems</div></div>
    <p style="margin-top:16px"><a class="btn y" href="#final">ابدئي الاختبار ←</a></p></div></section>
-  <section class="wrap sec" id="paths"><h2>خريطة المقرر</h2><p class="sub">25 درس بترتيب المحاضرات. اللي عليه <span class="tag">محذوف</span> حسب رسالة الدفعة مو بالفاينل، بس موجود لو تبين.</p>
-  ${TOPICS.map(t=>`<div class="topic"><h3><span class="n">Topic ${t.n}</span>${t.t} <small>${t.en}</small></h3><ul class="ls">${LESSONS.filter(l=>l.tp===t.n).map(l=>`<li class="${S.done[l.id]?'done':''}"><a href="#l-${l.id}"><span class="dot">${S.done[l.id]?'✓':l.id}</span><span>${l.t} ${l.x?'<span class="tag">محذوف</span>':''}<small>${l.lec} · ${l.en}</small></span></a></li>`).join('')}</ul></div>`).join('')}
+  <section class="wrap sec" id="paths"><h2>خريطة المقرر</h2><p class="sub">25 درس بترتيب المحاضرات. اللي عليه <span class="tag">محذوف</span> مو داخل في الفاينل حسب إعلان الدكتورة، و<span class="tag soft">جزء محذوف</span> يعني جزء منه بس. كلها موجودة لو تبين ترجعين لها.</p>
+  ${TOPICS.map(t=>`<div class="topic"><h3><span class="n">Topic ${t.n}</span>${t.t} <small>${t.en}</small></h3><ul class="ls">${LESSONS.filter(l=>l.tp===t.n).map(l=>`<li class="${S.done[l.id]?'done':''}"><a href="#l-${l.id}"><span class="dot">${S.done[l.id]?'✓':l.id}</span><span>${l.t} ${l.x?'<span class="tag">محذوف</span>':RMP[l.id]?'<span class="tag soft">جزء محذوف</span>':''}<small>${l.lec} · ${l.en}</small></span></a></li>`).join('')}</ul></div>`).join('')}
   </section>
   <section class="wrap sec" id="parts"><h2>اختبار لكل جزئية</h2><p class="sub">10 أسئلة لكل محاضرة، من ملف أسئلة المراجعة اللي نزلته الدكتورة (455 سؤال). تتسحب عشوائي كل مرة، ولكل سؤال شرح.</p>
   ${TOPICS.map(t=>`<div class="topic"><h3><span class="n">Topic ${t.n}</span>${t.t}</h3><div class="pqs">${LEC.map((x,n)=>n&&LTOP(n)===t.n?`<a href="#pq-${n}"><b>Lecture ${n}</b><span>${x}</span></a>`:'').join('')}</div></div>`).join('')}
@@ -218,7 +221,7 @@ function lesson(id){
   const i=LESSONS.indexOf(l),nx=LESSONS[i+1],pv=LESSONS[i-1];
   const v=document.createElement('div');v.className='wrap';
   v.innerHTML=`<div class="crumb"><a href="#home">→ الخريطة</a></div>
-  <div class="lh"><small>Topic ${l.tp} · ${l.lec} · الدرس ${l.id} من 25</small><h1>${l.t} ${l.x?'<span class="tag">محذوف من الفاينل</span>':''}</h1><div class="en">${l.en}</div></div>
+  <div class="lh"><small>Topic ${l.tp} · ${l.lec} · الدرس ${l.id} من 25</small><h1>${l.t} ${l.x?'<span class="tag">محذوف</span>':''}</h1><div class="en">${l.en}</div></div>${rmBox(l)}
   <div id="pl"></div>
   <div class="tabs" role="tablist"><button class="on" data-t="ex">الشرح</button><button data-t="tm">المصطلحات</button><button data-t="vd">فيديوهات الدكتورة${l.v.length?' ('+l.v.length+')':''}</button><button data-t="qz">تدرّبي</button></div>
   <div data-p="ex"><div class="oneline"><b>الزبدة</b> ${l.one}</div><div class="an"><b>تشبيه</b>${l.an}</div><div class="body">${l.body}</div>${l.ex?`<h3 style="margin-top:22px">مثال محلول</h3><pre>${l.ex.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`:''}<h3 style="margin-top:22px">احفظي هذي</h3><ul class="keys">${l.keys.map(k=>`<li>${k}</li>`).join('')}</ul></div>

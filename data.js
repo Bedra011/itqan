@@ -292,7 +292,7 @@ quiz:[
 {q:'وش عيب mergesort مقارنة بـquicksort؟',o:['يحتاج مساحة Θ(n) إضافية','worst case Θ(n²)','مو stable','ما يشتغل على أعداد زوجية'],a:0,w:'ينسخ النصين في arrays جديدة.'}],
 v:[['Divide and Conquer (فيه mergesort)','ar','W0uVesUeVUY']]},
 
-{id:13,tp:4,lec:'Lecture 13',t:'Quicksort',en:'Quicksort',
+{id:13,tp:4,lec:'Lecture 13',t:'Quicksort',en:'Quicksort',x:1,
 one:'الشغل كله في القسمة (partition): الـpivot يروح لمكانه النهائي والدمج مجاني. Best Θ(n log n)، Worst Θ(n²).',
 an:'زي ترتيب صف بالطول: تختارين بنت (pivot)، الأقصر منها يمين والأطول يسار، وهي خلاص بمكانها. تعيدين نفس الشي لكل جهة.',
 body:`<p><b>Partition (Hoare)</b> مع <code>p = A[l]</code>: <code>i</code> يمشي يمين لين يلقى <code>≥ p</code>، و<code>j</code> يمشي يسار لين يلقى <code>≤ p</code>. لو <code>i &lt; j</code> بدّلهم وكمّل. لو تقاطعوا، بدّل <code>p</code> مع <code>A[j]</code>.</p>
@@ -349,7 +349,7 @@ n=2  1  2  1
 n=3  1  3  3  1
 n=4  1  4  6  4
 C(4,2) = C(3,1) + C(3,2) = 3 + 3 = 6`,
-keys:['الشرطين: recurrence + تكرار.','Memoization = recursive + جدول (هذا الجزء حسب رسالة الدفعة محذوف).','Bottom-up = نفس الجدول من تحت بدون نداءات.'],
+keys:['الشرطين: recurrence + تكرار.','Memoization = recursive + جدول (محذوف من الفاينل حسب إعلان الدكتورة).','Bottom-up = نفس الجدول من تحت بدون نداءات.'],
 terms:[['Dynamic programming','البرمجة الديناميكية','حل المسائل الفرعية مرة وحفظها.'],['Memoization','التذكّر','recursion مع جدول يحفظ النتائج.'],['Bottom-up','من الأسفل للأعلى','تعبئة الجدول من أصغر حالة.'],['Overlapping subproblems','مسائل فرعية متداخلة','نفس المسألة الفرعية تنطلب أكثر من مرة.']],
 quiz:[
 {q:'متى الـDP يفيد؟',o:['فيه recurrence والمسائل الفرعية تتكرر','المسألة ترتيب','المدخل صغير','المسألة NP-complete'],a:0,w:'لو ما فيه تكرار، الحفظ ما يوفر شي.'},
