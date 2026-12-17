@@ -49,7 +49,7 @@ function wireQuiz(root,onDone){
 }
 
 
-const EMBED=!window.claude&&location.protocol==='https:';
+const EMBED=!window.claude&&(location.protocol==='https:'||/embed/.test(location.search));
 let TTS=null;try{window.claude?.use?.('tts').then(t=>{TTS=t}).catch(()=>{})}catch(e){}
 const SC=['التشبيه','الفكرة','المثال','الخلاصة'];
 let P=null;
@@ -219,9 +219,17 @@ function lesson(id){
   const tabs=v.querySelectorAll('.tabs button');
   tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===b));v.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)});
   const openTab=t=>{tabs.forEach(x=>x.classList.toggle('on',x.dataset.t===t));v.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);v.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})};
-  player(l,v.querySelector('#pl'));
-  v.querySelector('#pl').insertAdjacentHTML('beforeend',ytLinks(l));
-  v.querySelectorAll('#endov [data-go]').forEach(b=>b.onclick=()=>openTab(b.dataset.go));
+  if(EMBED&&l.v.length){
+    const pl=v.querySelector('#pl');
+    const src=x=>`https://www.youtube-nocookie.com/embed/${x[2]}?rel=0`;
+    pl.innerHTML=`<div class="ytmain"><div class="yt"><iframe id="ytf" src="${src(l.v[0])}" title="${l.v[0][0]}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>${l.v.length>1?`<div class="ytsw">${l.v.map((x,k)=>`<button data-k="${k}" class="${k?'':'on'}"><bdi dir="ltr">${x[0]}</bdi> <small>${x[1]==='ar'?'عربي':'English'}</small></button>`).join('')}</div>`:''}<div class="ytafter"><button class="btn" data-go="ex">اقرئي الشرح</button><a class="btn y" href="#pq-${l.id}">اختبار الجزئية · 10 أسئلة ←</a></div></div>`;
+    pl.querySelectorAll('.ytsw button').forEach(b=>b.onclick=()=>{pl.querySelector('#ytf').src=src(l.v[+b.dataset.k]);pl.querySelectorAll('.ytsw button').forEach(x=>x.classList.toggle('on',x===b))});
+    const vt=v.querySelector('.tabs [data-t="vd"]');if(vt)vt.remove();
+  }else{
+    player(l,v.querySelector('#pl'));
+    v.querySelector('#pl').insertAdjacentHTML('beforeend',ytLinks(l));
+  }
+  v.querySelectorAll('#endov [data-go], .ytafter [data-go]').forEach(b=>b.onclick=()=>openTab(b.dataset.go));
   wireFlips(v);
   wireQuiz(v.querySelector('#qz'),(r,t)=>{
     const pass=r>=2;
