@@ -23,7 +23,7 @@ const nextLesson=()=>LESSONS.find(l=>!S.done[l.id])||LESSONS[0];
 
 function stats(){
   const d=Object.keys(S.done).length;
-  $('#stats').innerHTML=`<div><b>${d}/25</b><small>درس خلصتيه</small></div><div><b>${streak()}</b><small>يوم ستريك</small></div><div><b>${Object.keys(S.wrong).length}</b><small>سؤال للمراجعة</small></div>`;
+  $('#stats').innerHTML=`<div><b>${d}/${LESSONS.length}</b><small>درس خلصتيه</small></div><div><b>${streak()}</b><small>يوم ستريك</small></div><div><b>${Object.keys(S.wrong).length}</b><small>سؤال للمراجعة</small></div>`;
   const hb=$('#board');if(hb&&hb.dataset.done)TOPICS.forEach((t,i)=>{const ls=LESSONS.filter(l=>l.tp===t.n);const s=hb.children[i]?.querySelector('small');if(s)s.textContent=ls.filter(l=>S.done[l.id]).length+'/'+ls.length});
   if(hb&&!hb.dataset.done){hb.dataset.done=1;const pal=[['var(--p)','#fff'],['var(--y)','var(--yk)'],['var(--card)','var(--ink)']];hb.innerHTML=TOPICS.map((t,i)=>{const ls=LESSONS.filter(l=>l.tp===t.n),dn=ls.filter(l=>S.done[l.id]).length,c=pal[i%3],r=((i*37)%7-3)*0.7,w=78+((i*53)%20),m=((i*29)%12);return `<a href="#l-${ls[0].id}" class="bk" style="--i:${i}"><span class="bki" style="--c:${c[0]};--tc:${c[1]};--r:${r}deg;--w:${w}%;--m:${m}%"><span class="bn">${t.n}</span><b>${t.t}</b><small>${dn}/${ls.length}</small></span></a>`}).join('');
     const sh=$('#shelf'),books=[...hb.children];if(sh&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const hero=$('#hero');hero.onmousemove=e=>{const r=sh.getBoundingClientRect(),mx=(e.clientX-(r.left+r.width/2))/r.width,my=(e.clientY-(r.top+r.height/2))/r.height;hb.style.transform=`rotateY(${mx*14}deg) rotateX(${-my*10}deg)`;books.forEach((b,k)=>b.style.transform=`translateX(${mx*(k+1)*4}px) translateZ(${k*3}px)`)};hero.onmouseleave=()=>{hb.style.transform='';books.forEach(b=>b.style.transform='')}}}
@@ -57,7 +57,7 @@ let TTS=null;try{window.claude?.use?.('tts').then(t=>{TTS=t}).catch(()=>{})}catc
 const SC=['التشبيه','الفكرة','المثال','الخلاصة'];
 let P=null;
 const YQ={2:'fundamentals of algorithmic problem solving levitin',3:'data structures arrays linked list stack queue graph representation',8:'fibonacci recursive vs iterative time complexity',10:'brute force string matching exhaustive search TSP knapsack',18:'change making problem dynamic programming',23:'topological sort source removal DFS'};
-const ytLinks=l=>`<div class="ytl"><b>شرح المحاضرة على يوتيوب</b>${l.v.length?l.v.map(x=>`<a href="${YT(x[2])}" target="_blank" rel="noopener"><i></i><bdi dir="ltr">${x[0]}</bdi> <small>${x[1]==='ar'?'عربي':'English'}</small></a>`).join(''):`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(YQ[l.id]||l.en)}" target="_blank" rel="noopener"><i></i>ابحثي في يوتيوب: ${l.en} <small>ما فيه فيديو لهالمحاضرة في قائمة الدكتورة</small></a>`}</div>`;
+const ytLinks=l=>l.v.length?`<div class="ytl"><b>شرح المحاضرة على يوتيوب</b>${l.v.map(x=>`<a href="${YT(x[2])}" target="_blank" rel="noopener"><i></i><bdi dir="ltr">${x[0]}</bdi> <small>${x[1]==='ar'?'عربي':'English'}</small></a>`).join('')}</div>`:'';
 
 function stopPlayer(){if(!P)return;P.gen++;P.playing=false;try{TTS&&TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}clearTimeout(P.t);P.timers.forEach(clearTimeout);P.timers=[]}
 function player(l,root,onEnd){
@@ -187,7 +187,7 @@ function home(){
   const days=['سبت','أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة'];
   const set=new Set(S.days);const wk=[];const d=new Date();d.setDate(d.getDate()-((d.getDay()+1)%7));
   for(let i=0;i<7;i++){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');wk.push(`<span class="${set.has(k)?'on':''}">${days[i]}</span>`);d.setDate(d.getDate()+1)}
-  const left=25-Object.keys(S.done).length;
+  const left=LESSONS.length-Object.keys(S.done).length;
   let plan='حطي تاريخ الفاينل وأوزع لك الدروس الباقية.';
   if(S.exam){const dd=Math.ceil((new Date(S.exam+'T00:00')-new Date(today()+'T00:00'))/864e5);plan=dd>0?`باقي <b class="big">${dd}</b> يوم و${left} درس: تقريبًا <b>${Math.ceil(left/dd)}</b> درس باليوم.`:'التاريخ عدى. حدّثيه.'}
   const sec=document.createElement('div');sec.id='homeMore';
@@ -198,7 +198,7 @@ function home(){
    <p class="sub">أسئلة تتسحب عشوائي كل محاولة، ولكل إجابة شرح. والغلط يروح لمراجعة الأخطاء.</p>
    <div class="exam"><div><b>Q1</b>اختيار من متعدد</div><div><b>Q2</b>Topic 2</div><div><b>Q3</b>Recurrences</div><div><b>Q4</b>Dynamic Programming</div><div><b>Q5</b>Graphs</div><div><b>Q6</b>Hard Problems</div></div>
    <p style="margin-top:16px"><a class="btn y" href="#final">ابدئي الاختبار ←</a></p></div></section>
-  <section class="wrap sec" id="paths"><h2>خريطة المقرر</h2><p class="sub">25 درس بترتيب المحاضرات.</p><div class="legend"><span><span class="tag">محذوف</span> الدرس كله مو داخل في الفاينل</span><span><span class="tag soft">جزء محذوف</span> جزء من الدرس بس مو داخل في الفاينل</span></div>
+  <section class="wrap sec" id="paths"><h2>خريطة المقرر</h2><p class="sub">${LESSONS.length} درس بترتيب المحاضرات.</p><div class="legend"><span><span class="tag">محذوف</span> الدرس كله مو داخل في الفاينل</span><span><span class="tag soft">جزء محذوف</span> جزء من الدرس بس مو داخل في الفاينل</span></div>
   ${TOPICS.map(t=>`<div class="topic"><h3><span class="n">Topic ${t.n}</span>${t.t} <small>${t.en}</small></h3><ul class="ls">${LESSONS.filter(l=>l.tp===t.n).map(l=>`<li class="${S.done[l.id]?'done':''}"><a href="#l-${l.id}"><span class="dot">${S.done[l.id]?'✓':l.id}</span><span>${l.t} ${l.x?'<span class="tag">محذوف</span>':RMP[l.id]?'<span class="tag soft">جزء محذوف</span>':''}<small>${l.lec} · ${l.en}</small></span></a></li>`).join('')}</ul></div>`).join('')}
   </section>
   <section class="wrap sec" id="parts"><h2>اختبار لكل جزئية</h2><p class="sub">10 أسئلة لكل محاضرة، من ملف أسئلة المراجعة اللي نزلته الدكتورة (455 سؤال). تتسحب عشوائي كل مرة، ولكل سؤال شرح.</p>
@@ -221,7 +221,7 @@ function lesson(id){
   const i=LESSONS.indexOf(l),nx=LESSONS[i+1],pv=LESSONS[i-1];
   const v=document.createElement('div');v.className='wrap';
   v.innerHTML=`<div class="crumb"><a href="#home">→ الخريطة</a></div>
-  <div class="lh"><small>Topic ${l.tp} · ${l.lec} · الدرس ${l.id} من 25</small><h1>${l.t} ${l.x?'<span class="tag">محذوف</span>':''}</h1><div class="en">${l.en}</div></div>${rmBox(l)}
+  <div class="lh"><small>Topic ${l.tp} · ${l.lec} · الدرس ${l.id} من ${LESSONS.length}</small><h1>${l.t} ${l.x?'<span class="tag">محذوف</span>':''}</h1><div class="en">${l.en}</div></div>${rmBox(l)}
   <div id="pl"></div>
   <div class="tabs" role="tablist"><button class="on" data-t="ex">الشرح</button><button data-t="tm">المصطلحات</button><button data-t="vd">فيديوهات الدكتورة${l.v.length?' ('+l.v.length+')':''}</button><button data-t="qz">تدرّبي</button></div>
   <div data-p="ex"><div class="oneline"><b>الزبدة</b> ${l.one}</div><div class="an"><b>تشبيه</b>${l.an}</div><div class="body">${l.body}</div>${l.ex?`<h3 style="margin-top:22px">مثال محلول</h3><pre>${l.ex.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`:''}<h3 style="margin-top:22px">احفظي هذي</h3><ul class="keys">${l.keys.map(k=>`<li>${k}</li>`).join('')}</ul></div>
@@ -276,11 +276,11 @@ const SECS=[
 {n:'Q3',t:'Recurrences',k:3,from:q=>[6,8,11,14].includes(q.lid),s:3},
 {n:'Q4',t:'Dynamic Programming',k:3,from:q=>[15,16,17,18].includes(q.lid),s:4},
 {n:'Q5',t:'Graphs',k:3,from:q=>[17,19,20,21,22,23].includes(q.lid),s:5},
-{n:'Q6',t:'Hard Problems',k:3,from:q=>[24,25].includes(q.lid),s:6}];
+{n:'Q6',t:'Hard Problems',k:3,from:q=>[24,25,26].includes(q.lid),s:6}];
 function final(){
   const v=document.createElement('div');v.className='wrap sec';
   const used=new Set();const parts=SECS.map(s=>{
-    const pool=shuffle(allQ.filter(q=>!used.has(q.key)&&(s.from(q)||(s.s&&q.s===s.s))&&!(q.lid&&L(q.lid).x)));
+    const pool=shuffle(allQ.filter(q=>!used.has(q.key)&&(s.from(q)||(s.s&&q.s===s.s))&&!(q.lid&&L(q.lid).x)&&!q.rm));
     const pick=pool.slice(0,s.k);pick.forEach(q=>used.add(q.key));return {...s,qs:pick};
   });
   let c=0;
