@@ -15,14 +15,14 @@ const LESSONS=[
 {id:1,tp:6,lec:'Lec 6',t:'قواعد الاستنتاج وتمثيل الجمل',en:'Inference Rules',v:[],
 one:'<code>Inference Rules</code> = قواعد نطلع فيها معرفة جديدة من معرفة موجودة عندنا.',
 an:'زي المحققة: عندها أدلة (اللي تعرفه)، وتطلع منها استنتاج جديد بدون ما تشوف الشي بعينها. القاعدة هي «الطريقة» اللي تطلع فيها الاستنتاج.',
-body:`<p><b>المطلوب في الاختبار من هذا الشابتر:</b> سلايد 6 (التعريف)، وإنك تعرفين تمثلين جملة إنجليزي بالرموز. الدكتورة قالت القوانين نفسها ما راح تنسأل.</p>
+body:`<p><b>المطلوب في الاختبار من هذا الشابتر:</b> سلايد 6 (التعريف)، وإنك تعرفين تمثلين جملة إنجليزي بالرموز، وقانون التوزيع (سلايد 14). باقي القوانين قالت ما راح تنسأل.</p>
 <p>تعريف سلايد 6: <code>Derive new knowledge from existing knowledge based on some rules.</code><br>يعني: نشتق (نطلع) معرفة جديدة من معرفة موجودة، باستخدام قواعد.</p>
 <h3>الرموز اللي لازم تعرفينها</h3>
 <ul><li><code>∧</code> = <b>and</b> (و)</li><li><code>∨</code> = <b>or</b> (أو)</li><li><code>¬</code> = <b>not</b> (مو / عكس)</li><li><code>→</code> = <b>if … then</b> (إذا … فـ)</li><li><code>↔</code> = <b>if and only if</b> (إذا وفقط إذا)</li></ul>
 <h3>كيف تمثلين جملة؟</h3>
-<p>حطي حرف لكل جملة بسيطة، وبعدين بدّلي الكلمات بالرموز. مثال الدكتورة (سلايد 9): <code>It is not true that Harry did not pass the test</code>. لو <code>α</code> = Harry passed the test، فـ «Harry did not pass» = <code>¬α</code>، و «it is not true that …» = <code>¬(¬α)</code>.</p>
-<h3>القواعد في السلايدات 7 إلى 14 (للفهم، مو للحفظ)</h3>
-<ul><li><b>Modus Ponens</b>: <code>α → β</code> و <code>α</code> ← <code>β</code></li><li><b>And Elimination</b>: <code>α ∧ β</code> ← <code>α</code></li><li><b>Double Negation Elimination</b>: <code>¬(¬α)</code> ← <code>α</code></li><li><b>Implication Elimination</b>: <code>α → β</code> ← <code>¬α ∨ β</code></li><li><b>Biconditional Elimination</b>: <code>α ↔ β</code> ← <code>(α → β) ∧ (β → α)</code></li><li><b>De Morgan</b>: <code>¬(α ∧ β)</code> ← <code>¬α ∨ ¬β</code>، و <code>¬(α ∨ β)</code> ← <code>¬α ∧ ¬β</code></li><li><b>Distributive</b>: <code>α ∧ (β ∨ γ)</code> ← <code>(α ∧ β) ∨ (α ∧ γ)</code> (ذكرتها الدكتورة في المحاضرة)</li></ul>`,
+<p>حطي حرف لكل جملة بسيطة، وبعدين بدّلي الكلمات بالرموز. مثال الدكتورة نفسها (سلايد 9): <code>Harry passed the test or Harry didn't pass the test, and it is not true that Harry didn't pass the test</code>.<br>لو <code>H</code> = Harry passed the test:<br><code>(H ∨ ¬H) ∧ ¬(¬H)</code><br>الدكتورة قالت: تجيب جملة مثل هذي وتسألك أي خيار يمثلها، وتحلينها لو تعرفين علامة and و or والنفي.</p>
+<h3>★ قانون التوزيع (سلايد 14): معك</h3><p>الدكتورة قالت: القانون الوحيد اللي معك هو <b>Distributive</b>:</p><p><code>α ∧ (β ∨ γ)</code> ← <code>(α ∧ β) ∨ (α ∧ γ)</code><br><code>α ∨ (β ∧ γ)</code> ← <code>(α ∨ β) ∧ (α ∨ γ)</code></p><h3>باقي القواعد في السلايدات 7 إلى 13 (للفهم، ما تنسأل)</h3>
+<ul><li><b>Modus Ponens</b>: <code>α → β</code> و <code>α</code> ← <code>β</code></li><li><b>And Elimination</b>: <code>α ∧ β</code> ← <code>α</code></li><li><b>Double Negation Elimination</b>: <code>¬(¬α)</code> ← <code>α</code></li><li><b>Implication Elimination</b>: <code>α → β</code> ← <code>¬α ∨ β</code></li><li><b>Biconditional Elimination</b>: <code>α ↔ β</code> ← <code>(α → β) ∧ (β → α)</code></li><li><b>De Morgan</b>: <code>¬(α ∧ β)</code> ← <code>¬α ∨ ¬β</code>، و <code>¬(α ∨ β)</code> ← <code>¬α ∧ ¬β</code></li></ul>`,
 ex:`الجملة: Harry passed the test or Ron passed the test,
 and it is not true that Harry passed the test.
 
@@ -30,12 +30,12 @@ H = Harry passed the test
 R = Ron passed the test
 
 (H ∨ R) ∧ ¬H`,
-keys:['تعريف سلايد 6: <code>Derive new knowledge from existing knowledge based on some rules</code>.','<code>∧</code> and، <code>∨</code> or، <code>¬</code> not، <code>→</code> if…then.','«It is not true that X» = <code>¬X</code>.'],
+keys:['تعريف سلايد 6: <code>Derive new knowledge from existing knowledge based on some rules</code>.','<code>∧</code> and، <code>∨</code> or، <code>¬</code> not. و«It is not true that X» = <code>¬X</code>.','قانون التوزيع (سلايد 14) معك، وباقي القوانين ما تنسأل.'],
 terms:[['Inference','استنتاج','نطلع معلومة جديدة من معلومات نعرفها.'],['Inference Rules','قواعد الاستنتاج','قواعد نشتق فيها معرفة جديدة من معرفة موجودة.'],['Knowledge Base (KB)','قاعدة المعرفة','كل الجمل اللي الوكيل يعرف إنها صحيحة.'],['Conjunction ∧','و (and)','الجملة صحيحة لو الطرفين صح.'],['Disjunction ∨','أو (or)','الجملة صحيحة لو واحد على الأقل صح.'],['Negation ¬','النفي (not)','يعكس قيمة الجملة.']],
 quiz:[
 {q:'وش تعريف <code>Inference Rules</code> في سلايد 6؟',o:['اشتقاق معرفة جديدة من معرفة موجودة باستخدام قواعد','جدول فيه كل القيم الممكنة','طريقة نحذف فيها الجمل الغلط','تخزين المعرفة في قاعدة بيانات'],a:0,w:'بالحرف: <code>Derive new knowledge from existing knowledge based on some rules</code>.'},
 {q:'A = «It is raining». وش يمثل «It is not raining»؟',o:['<code>¬A</code>','<code>A ∧ ¬A</code>','<code>A ∨ ¬A</code>','<code>A → A</code>'],a:0,w:'النفي رمزه <code>¬</code>.'},
-{s:2,q:'صح ولا خطأ: الدكتورة قالت إنها ممكن تسأل عن نص قانون De Morgan بالحرف.',o:['خطأ','صح'],a:0,w:'قالت «ما راح أجيب منها قوانين». المطلوب التعريف وتمثيل الجمل بالرموز.'}]},
+{q:'وش يساوي <code>α ∧ (β ∨ γ)</code> حسب قانون التوزيع؟',o:['<code>(α ∧ β) ∨ (α ∧ γ)</code>','<code>(α ∨ β) ∧ (α ∨ γ)</code>','<code>¬α ∨ (β ∧ γ)</code>','<code>(α ∧ β) ∧ γ</code>'],a:0,w:'سلايد 14: الـ∧ تتوزع على الـ∨. وهذا القانون الوحيد اللي معك.'}]},
 
 {id:2,tp:7,lec:'Lec 7',t:'الـResolution والـCNF',en:'Resolution & CNF',v:[],
 one:'<code>Resolution</code> = لو عندك <code>P ∨ Q</code> و <code>¬P</code>، يطيح الـP ويبقى <code>Q</code>.',
