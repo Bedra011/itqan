@@ -304,3 +304,4 @@ figcaption small{color:#685d80;font-weight:500}figcaption code{background:#fff3c
 .lang span{padding:0 10px;font-weight:700;font-size:14px;color:var(--mute)}
 .lang button{border:0;background:none;border-radius:10px;min-height:44px;padding:4px 18px;font-weight:700}
 .lang button[aria-pressed=true]{background:var(--y);color:var(--yk)}
+.tabs{overflow-y:hidden;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
