@@ -1,12 +1,18 @@
 {
 const KEY='shams-se-v1';
-let S={done:{},wrong:{}};
+let S={done:{},wrong:{},lang:'en'};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s),app=$('#app'),hero=$('#hero');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const QS=LESSONS.flatMap(l=>l.quiz.map((q,i)=>({...q,key:l.id+'-'+i,l})));
 const byKey=k=>QS.find(q=>q.key===k);
+const EN=()=>S.lang!=='ar';
+const W=()=>EN()?{q:'Question',ok:'Correct.',no:'Not quite.',rm:'Remember'}:{q:'سؤال',ok:'صح.',no:'مو هي.',rm:'احفظي هذي'};
+const side=()=>EN()?'class="lt" lang="en"':'class="rt" lang="ar"';
+const loc=q=>EN()?q:{...q,...LESSONS[+q.key.split('-')[0]-1].ar.quiz[+q.key.split('-')[1]]};
+const langBtn=()=>`<div class="lang" role="group" aria-label="لغة الشرح"><span>لغة الشرح</span><button data-l="en" aria-pressed="${EN()}">English</button><button data-l="ar" aria-pressed="${!EN()}">عربي</button></div>`;
+const wireLang=(root,redraw)=>root.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(b.dataset.l===S.lang)return;S.lang=b.dataset.l;save();const y=scrollY;redraw();scrollTo(0,y);app.querySelector(`.lang [data-l=${S.lang}]`).focus({preventScroll:true})});
 const COMICS=[
 {f:'0-rihlat-daghta',n:'0',t:'رحلة ضغطة ورا الشاشة',e:'Sequence Diagram',p:12,z:'3.4 MB'},
 {f:'Chapter_5_System_Modeling',n:'5',t:'الفصل 5: خريطة قبل البناء',e:'System Modeling',p:32,z:'2.2 MB'},
@@ -62,25 +68,26 @@ function home(){
 }
 const flip=t=>`<button class="flip" aria-label="${t[0]}"><span class="in"><span class="f"><b>${t[0]}</b><small>اضغطي للقلب</small></span><span class="bk"><b>${t[1]}</b><span>${t[2]}</span></span></span></button>`;
 const wireFlip=r=>r.querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
-const qHTML=(q,i)=>`<div class="q lt" data-key="${q.key}"><div class="qn">Question ${i+1}</div><div class="qt" style="border:0">${q.q}</div><div class="opts">${shuffle(q.o.map((t,k)=>({t,k}))).map(o=>`<button data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="whybox" aria-live="polite"></div></div>`;
+const qHTML=(z,i)=>{const q=loc(z);return `<div class="q ${EN()?'lt':'rt'}" data-key="${q.key}"><div class="qn">${W().q} ${i+1}</div><div class="qt" style="border:0">${q.q}</div><div class="opts">${shuffle(q.o.map((t,k)=>({t,k}))).map(o=>`<button data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="whybox" aria-live="polite"></div></div>`};
 function wire(root,onDone){
   let n=0,right=0;const bx=root.querySelectorAll('.q');
-  bx.forEach(b=>{const q=byKey(b.dataset.key);b.querySelectorAll('button').forEach(x=>x.onclick=()=>{
+  bx.forEach(b=>{const q=loc(byKey(b.dataset.key));b.querySelectorAll('button').forEach(x=>x.onclick=()=>{
     const ok=+x.dataset.k===q.a;
     b.querySelectorAll('button').forEach(y=>{y.disabled=true;if(+y.dataset.k===q.a)y.classList.add('ok')});
     if(ok){right++;delete S.wrong[q.key]}else{x.classList.add('no');S.wrong[q.key]=1}
-    b.querySelector('.whybox').innerHTML=`<div class="why"><b class="${ok?'ok':'no'}">${ok?'Correct.':'Not quite.'}</b> ${q.w}</div>`;
+    b.querySelector('.whybox').innerHTML=`<div class="why"><b class="${ok?'ok':'no'}">${ok?W().ok:W().no}</b> ${q.w}</div>`;
     save();if(++n===bx.length)onDone(right,n);
   })});
 }
-function lesson(id){
+function lesson(id,tab){
   const i=LESSONS.findIndex(l=>l.id===id),l=LESSONS[i];if(!l)return home();
-  const pv=LESSONS[i-1],nx=LESSONS[i+1],c=COMICS.find(c=>c.n===String(l.tp));
+  const x=EN()?l:l.ar,pv=LESSONS[i-1],nx=LESSONS[i+1],c=COMICS.find(c=>c.n===String(l.tp));
   app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#home">→ الخريطة</a></div>
   <div class="lh"><small dir="ltr">Chapter ${l.tp} · Slides ${l.sl} · Lesson ${l.id} of ${LESSONS.length}</small><h1>${l.t}</h1><div class="en">${l.en}</div></div>
   <div class="oneline"><b>الزبدة</b> ${l.one}</div><div class="an"><b>تشبيه</b>${l.an}</div>
+  ${langBtn()}
   <div class="tabs"><button class="on" data-t="ex">الشرح</button><button data-t="tm">المصطلحات (${l.terms.length})</button><button data-t="qz">تدرّبي</button></div>
-  <div data-p="ex"><div class="lt" lang="en"><div class="body">${l.body}</div><h3 style="margin-top:28px">Remember</h3><ul class="keys">${l.keys.map(k=>`<li>${k}</li>`).join('')}</ul></div>
+  <div data-p="ex"><div ${side()}><div class="body">${x.body}</div><h3 style="margin-top:28px">${W().rm}</h3><ul class="keys">${x.keys.map(k=>`<li>${k}</li>`).join('')}</ul></div>
   <div class="cbar"><button class="btn y" id="toq">تدرّبي على الدرس ←</button>${dlBtn(c.f,'كوميك الفصل '+l.tp).replace('btn y','btn')}</div></div>
   <div data-p="tm" hidden><div class="terms">${l.terms.map(flip).join('')||'<p>مصطلحات هذا الدرس داخل الشرح.</p>'}</div></div>
   <div data-p="qz" hidden>${l.quiz.map((q,k)=>qHTML({...q,key:l.id+'-'+k},k)).join('')}<div id="res" role="status"></div></div>
@@ -88,8 +95,10 @@ function lesson(id){
   const tb=app.querySelectorAll('.tabs button'),open=t=>{tb.forEach(b=>b.classList.toggle('on',b.dataset.t===t));app.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t)};
   tb.forEach(b=>b.onclick=()=>open(b.dataset.t));
   $('#toq').onclick=()=>{open('qz');$('.tabs').scrollIntoView()};
+  if(tab)open(tab);
+  wireLang(app,()=>lesson(id,app.querySelector('.tabs .on').dataset.t));
   wireFlip(app);
-  wire(app,(r,n)=>{const ok=r>=2;if(ok){S.done[l.id]=1;save()}$('#res').innerHTML=`<div class="card"><div class="score">${r} من ${n}</div><p>${ok?'ممتاز، انحسب الدرس.':'راجعي الشرح وأعيدي. ينحسب الدرس من 2 صح.'}</p>${ok?'':'<button class="btn" id="again">أعيدي</button>'}</div>`;const a=$('#again');if(a)a.onclick=()=>{lesson(id);app.querySelector('[data-t=qz]').click()}});
+  wire(app,(r,n)=>{const ok=r>=2;if(ok){S.done[l.id]=1;save()}$('#res').innerHTML=`<div class="card"><div class="score">${r} من ${n}</div><p>${ok?'ممتاز، انحسب الدرس.':'راجعي الشرح وأعيدي. ينحسب الدرس من 2 صح.'}</p>${ok?'':'<button class="btn" id="again">أعيدي</button>'}</div>`;const a=$('#again');if(a)a.onclick=()=>{lesson(id,'qz')}});
 }
 function terms(){
   let f=0;const draw=()=>{const ts=LESSONS.filter(l=>!f||l.tp===f).flatMap(l=>l.terms);
@@ -97,7 +106,8 @@ function terms(){
   wireFlip(app);app.querySelectorAll('.filt button').forEach(b=>b.onclick=()=>{f=+b.dataset.f;draw()})};draw();
 }
 function quiz(title,sub,qs,again){
-  app.innerHTML=`<section class="wrap sec"><h2>${title}</h2><p class="sub">${sub}</p>${qs.length?qs.map(qHTML).join('')+'<div id="res" role="status"></div>':'<div class="empty card">ما فيه أسئلة هنا. كل سؤال تغلطين فيه ينحفظ في هذي الصفحة.</div>'}</section>`;
+  app.innerHTML=`<section class="wrap sec"><h2>${title}</h2><p class="sub">${sub}</p>${qs.length?langBtn()+qs.map(qHTML).join('')+'<div id="res" role="status"></div>':'<div class="empty card">ما فيه أسئلة هنا. كل سؤال تغلطين فيه ينحفظ في هذي الصفحة.</div>'}</section>`;
+  if(qs.length)wireLang(app,()=>quiz(title,sub,qs,again));
   if(qs.length)wire(app,(r,n)=>{const by=TOPICS.map(t=>{const k=[...app.querySelectorAll('.q')].filter(b=>byKey(b.dataset.key).l.tp===t.n);return k.length?`<div><span>Chapter ${t.n}</span><i><u style="width:${k.filter(b=>!b.querySelector('.no')).length/k.length*100}%"></u></i><span dir="ltr">${k.filter(b=>!b.querySelector('.no')).length}/${k.length}</span></div>`:''}).join('');$('#res').innerHTML=`<div class="card"><div class="score">${r} من ${n}</div><div class="res">${by}</div><button class="btn y" id="again">${again}</button></div>`;$('#again').onclick=()=>{route()}});
 }
 function route(){

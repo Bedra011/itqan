@@ -299,3 +299,8 @@ figcaption small{color:#685d80;font-weight:500}figcaption code{background:#fff3c
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--y);color:var(--yk);border:2px solid var(--ink);border-radius:12px;padding:10px 18px;font-weight:700;z-index:20;max-width:90vw}
 @media(max-width:600px){header{position:static}.cm img{height:170px}.tb{font-size:14px}.tb td,.tb th{padding:7px 8px}.tb td:first-child{min-width:84px}figure{padding:8px}.wrap{padding-inline:18px}header .wrap{padding-inline:18px}}
 .an>b{color:var(--y)}
+.rt{direction:rtl;text-align:right}.rt .tb th{text-align:right}.rt .tb td code{white-space:nowrap}
+.lang{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:4px;margin:2px 0 8px;box-shadow:3px 3px 0 var(--ink)}
+.lang span{padding:0 10px;font-weight:700;font-size:14px;color:var(--mute)}
+.lang button{border:0;background:none;border-radius:10px;min-height:44px;padding:4px 18px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--y);color:var(--yk)}
