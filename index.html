@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>شمس</title>
-<meta name="claude:search" content="شمس: صفحة رئيسية لمنصة مذاكرة عربية فيها مادتين، تصميم وتحليل الخوارزميات والذكاء الاصطناعي. تختارين المادة من بطاقتين كبار، وتشوفين كم درس خلصتي في كل وحدة. بنفسجي مع أصفر وظلال حادة على خلفية منقطة.">
+<meta name="claude:search" content="شمس: صفحة رئيسية لمنصة مذاكرة عربية فيها 3 مواد: الذكاء الاصطناعي، والخوارزميات، وهندسة البرمجيات (ما بعد الميد) بكوميك للتحميل. تختارين المادة من بطاقات كبار، وتشوفين كم خلصتي في كل وحدة. بنفسجي مع أصفر وظلال حادة على خلفية منقطة.">
 <link rel="icon" href="sun.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -38,11 +38,14 @@ h1 mark{background:linear-gradient(transparent 58%,var(--y) 58%);color:inherit;p
 <section class="wrap hero"><h1>وش تبين <mark>تذاكرين</mark> اليوم؟</h1><p class="sub">اختاري المادة. تقدّمك في كل وحدة محفوظ لحاله في هذا المتصفح.</p></section>
 
 <style>
-.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;padding-block:26px 70px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;padding-block:26px 70px}
 .c{display:flex;flex-direction:column;gap:14px;min-height:340px;padding:30px;border:3px solid var(--ink);border-radius:22px;text-decoration:none;box-shadow:8px 8px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .c:hover,.c:focus-visible{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink);outline:none}
 .c.ai{background:var(--p);color:#fff}
 .c.al{background:var(--y);color:var(--yk)}
+.c.se{background:var(--card);color:var(--ink)}
+.c.se .tag{background:var(--p);color:#fff;border-color:var(--p)}
+.c.se .bar u{background:var(--p)}
 .c .tag{align-self:flex-start;font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px;border:2px solid currentColor}
 .c h2{font:700 clamp(30px,4vw,42px)/1.15 "Readex Pro",sans-serif;margin:0}
 .c .en{font:500 15px "Readex Pro";opacity:.85;direction:ltr;text-align:right}
@@ -70,15 +73,24 @@ footer{border-top:2px solid var(--line);color:var(--mute);font-size:14px;padding
  <div class="bar"><u id="bal"></u></div>
  <div class="meta"><span id="nal">0/26 درس</span><span class="go">ادخلي ←</span></div>
 </a>
+<a class="c se" href="css451/index.html" id="cse">
+ <span class="tag">451 · ما بعد الميد</span>
+ <h2>هندسة البرمجيات</h2>
+ <div class="en">Software Engineering</div>
+ <p>32 درس من المحاضرات للفصول 5 و6 و7 و8 و22، ومعها كوميك سلمى وكريم للتحميل.</p>
+ <div class="bar"><u id="bse"></u></div>
+ <div class="meta"><span id="nse">0/32 درس</span><span class="go">ادخلي ←</span></div>
+</a>
 </main>
 <footer><div class="wrap"><b>شمس</b> · منصة مذاكرة من سلايدات المقررات. تقدّمك ينحفظ في هذا المتصفح بس.</div></footer>
 
 <script>
 {
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
-const set=(k,tot,n,b)=>{const d=Object.keys(rd(k).done||{}).length;document.getElementById(n).textContent=d+'/'+tot+' درس';document.getElementById(b).style.width=Math.round(d/tot*100)+'%'};
+const set=(k,tot,n,b,w='درس')=>{const d=Object.keys(rd(k).done||{}).length;document.getElementById(n).textContent=d+'/'+tot+' '+w;document.getElementById(b).style.width=Math.round(d/tot*100)+'%'};
 set('shams-ai-v1',21,'nai','bai');
 set('fahm-algo-v1',26,'nal','bal');
+set('shams-se-v1',32,'nse','bse');
 const t=new Date(),ex=new Date(2026,11,23),dd=Math.round((ex-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
 document.getElementById('dai').textContent=dd>1?'بعد '+dd+' يوم':dd===1?'بكرة':dd===0?'اليوم':'23/12';
 }
